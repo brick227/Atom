@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atomic GRC Dashboard v2</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">A</div>
+        <div>
+          <h1>Atomic GRC</h1>
+          <p>Compliance Cockpit v2</p>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-view="cockpit">Cockpit</button>
+        <button class="nav-item" data-view="controls">Control Library</button>
+        <button class="nav-item" data-view="assessment">Assessment</button>
+        <button class="nav-item" data-view="monitoring">Monitoring</button>
+        <button class="nav-item" data-view="integrations">Integrations</button>
+        <button class="nav-item" data-view="docs">Documentation</button>
+        <button class="nav-item" data-view="roadmap">Roadmap</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="mini-card">
+          <span class="mini-label">Tenant</span>
+          <strong>ACME Defense</strong>
+        </div>
+        <div class="mini-card">
+          <span class="mini-label">Framework</span>
+          <strong>CMMC L2 / NIST 800-171</strong>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h2 id="view-title">Cockpit</h2>
+          <p id="view-subtitle">Executive snapshot of enterprise compliance posture</p>
+        </div>
+        <div class="topbar-actions">
+          <div class="search-box">
+            <input id="search" type="text" placeholder="Search controls, owners, findings..." />
+          </div>
+          <button class="primary-btn">Export Brief</button>
+        </div>
+      </header>
+
+      <section id="cockpit" class="view active">
+        <div class="hero-grid">
+          <div class="hero-card score-card">
+            <div class="section-label">Enterprise Compliance Score</div>
+            <div class="score-row">
+              <div>
+                <div class="score">87%</div>
+                <div class="trend up">▲ 6% from last review cycle</div>
+              </div>
+              <div class="ring-wrap">
+                <svg viewBox="0 0 120 120" class="ring">
+                  <circle cx="60" cy="60" r="48" class="ring-bg"></circle>
+                  <circle cx="60" cy="60" r="48" class="ring-fill" id="score-ring"></circle>
+                </svg>
+              </div>
+            </div>
+            <div class="metric-grid">
+              <div class="metric-tile"><span>Controls Met</span><strong>84</strong></div>
+              <div class="metric-tile"><span>Open POA&Ms</span><strong>7</strong></div>
+              <div class="metric-tile"><span>Critical Findings</span><strong>3</strong></div>
+              <div class="metric-tile"><span>Evidence Freshness</span><strong>92%</strong></div>
+            </div>
+          </div>
+
+          <div class="hero-card alert-card">
+            <div class="section-label">Priority Actions</div>
+            <ul class="alert-list" id="priority-actions"></ul>
+          </div>
+        </div>
+
+        <div class="card-grid three-up">
+          <section class="panel">
+            <div class="panel-head">
+              <h3>Framework Snapshot</h3>
+              <button class="ghost-btn" data-view-link="assessment">Open</button>
+            </div>
+            <div id="framework-snapshot" class="stack-list"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h3>Domain Health</h3>
+              <button class="ghost-btn" data-view-link="monitoring">Open</button>
+            </div>
+            <div id="domain-health" class="bars"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h3>Atomic Agent</h3>
+              <span class="pill info">Advisory</span>
+            </div>
+            <div class="agent-box">
+              <div class="agent-response">
+                Your highest residual risk is in <strong>Configuration Management</strong>. Three endpoints are missing baseline validation and two policy artifacts are older than 180 days.
+              </div>
+              <div class="agent-actions">
+                <button class="ghost-btn">Explain score</button>
+                <button class="ghost-btn">Draft POA&M</button>
+                <button class="ghost-btn">Find stale evidence</button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="card-grid two-up">
+          <section class="panel">
+            <div class="panel-head">
+              <h3>Recent Monitoring Events</h3>
+              <button class="ghost-btn" data-view-link="monitoring">See all</button>
+            </div>
+            <table class="data-table">
+              <thead><tr><th>Event</th><th>Control</th><th>Severity</th><th>Status</th></tr></thead>
+              <tbody id="event-table"></tbody>
+            </table>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h3>Evidence Coverage</h3>
+              <button class="ghost-btn" data-view-link="docs">Open vault</button>
+            </div>
+            <div class="coverage-grid">
+              <div class="coverage-box"><span>Mapped Artifacts</span><strong>216</strong></div>
+              <div class="coverage-box"><span>Hash Verified</span><strong>208</strong></div>
+              <div class="coverage-box"><span>Stale Docs</span><strong>11</strong></div>
+              <div class="coverage-box"><span>Missing Evidence</span><strong>4</strong></div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="controls" class="view">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Control Library</h3>
+            <div class="legend">
+              <span class="pill good">Met</span>
+              <span class="pill warn">Partial</span>
+              <span class="pill bad">Gap</span>
+            </div>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr><th>Control ID</th><th>Family</th><th>Title</th><th>Owner</th><th>Status</th><th>Evidence</th></tr>
+            </thead>
+            <tbody id="controls-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="assessment" class="view">
+        <div class="card-grid two-up">
+          <section class="panel">
+            <div class="panel-head"><h3>Assessment Progress</h3><span class="pill info">Current Cycle</span></div>
+            <div class="progress-wrap">
+              <div class="progress-line"><span>Objectives Assessed</span><div class="progress"><div style="width:78%"></div></div><strong>78%</strong></div>
+              <div class="progress-line"><span>Evidence Attached</span><div class="progress"><div style="width:91%"></div></div><strong>91%</strong></div>
+              <div class="progress-line"><span>Reviewer Approval</span><div class="progress"><div style="width:63%"></div></div><strong>63%</strong></div>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h3>Scoring Summary</h3><span class="pill info">Objective Level</span></div>
+            <div class="summary-cards">
+              <div class="summary-card"><span>Met</span><strong>129</strong></div>
+              <div class="summary-card"><span>Not Met</span><strong>12</strong></div>
+              <div class="summary-card"><span>N/A</span><strong>8</strong></div>
+              <div class="summary-card"><span>Pending</span><strong>26</strong></div>
+            </div>
+          </section>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>Assessment Queue</h3><button class="ghost-btn">Start Assessment</button></div>
+          <table class="data-table">
+            <thead><tr><th>Objective</th><th>System</th><th>Assessor</th><th>Due</th><th>Status</th></tr></thead>
+            <tbody id="assessment-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="monitoring" class="view">
+        <div class="card-grid three-up">
+          <div class="panel metric-panel"><span>Healthy Controls</span><strong>71</strong><small>Within threshold</small></div>
+          <div class="panel metric-panel"><span>Watchlist</span><strong>9</strong><small>Needs review</small></div>
+          <div class="panel metric-panel"><span>Exceptions</span><strong>5</strong><small>Active investigation</small></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>Monitoring Feed</h3><button class="ghost-btn">Generate Report</button></div>
+          <table class="data-table">
+            <thead><tr><th>Source</th><th>Finding</th><th>Mapped Control</th><th>Freshness</th><th>Status</th></tr></thead>
+            <tbody id="monitoring-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="integrations" class="view">
+        <div class="card-grid two-up">
+          <section class="panel">
+            <div class="panel-head"><h3>Connected Systems</h3><button class="ghost-btn">Add Connector</button></div>
+            <table class="data-table">
+              <thead><tr><th>Integration</th><th>Type</th><th>Last Sync</th><th>Status</th></tr></thead>
+              <tbody id="integration-table"></tbody>
+            </table>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h3>Integration Library</h3><span class="pill info">Starter Set</span></div>
+            <div class="tag-cloud">
+              <span>Tenable / ACAS</span><span>Microsoft Defender</span><span>Entra ID</span><span>ServiceNow</span><span>Splunk</span><span>AWS Config</span><span>Azure Policy</span><span>CrowdStrike</span>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="docs" class="view">
+        <div class="card-grid three-up">
+          <div class="panel metric-panel"><span>Total Documents</span><strong>216</strong><small>Evidence vault</small></div>
+          <div class="panel metric-panel"><span>Hash Verified</span><strong>208</strong><small>Integrity confirmed</small></div>
+          <div class="panel metric-panel"><span>Review Due</span><strong>11</strong><small>Within 30 days</small></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>Evidence Repository</h3><button class="ghost-btn">Upload Artifact</button></div>
+          <table class="data-table">
+            <thead><tr><th>Document</th><th>Mapped Control</th><th>Owner</th><th>Hash</th><th>Status</th></tr></thead>
+            <tbody id="docs-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="roadmap" class="view">
+        <div class="card-grid three-up">
+          <section class="panel"><div class="section-label">Phase 1</div><h3>MVP</h3><p>Dashboard, control library, manual assessments, evidence vault.</p></section>
+          <section class="panel"><div class="section-label">Phase 2</div><h3>Automation</h3><p>Security feeds, monitoring engine, alerting, score calculation.</p></section>
+          <section class="panel"><div class="section-label">Phase 3</div><h3>Intelligence</h3><p>AI assistant, drift analysis, predictive compliance, trend engine.</p></section>
+        </div>
+        <div class="panel timeline-panel">
+          <div class="panel-head"><h3>Delivery View</h3><span class="pill info">Illustrative</span></div>
+          <div class="timeline">
+            <div><strong>Q1</strong><span>UI foundation + fake data</span></div>
+            <div><strong>Q2</strong><span>Backend APIs + auth + evidence model</span></div>
+            <div><strong>Q3</strong><span>Monitoring + integrations + reports</span></div>
+            <div><strong>Q4</strong><span>AI assistant + continuous compliance</span></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
